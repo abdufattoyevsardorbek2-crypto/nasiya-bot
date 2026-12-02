@@ -393,4 +393,6 @@ def api_me(a=Depends(admin)): return {"id": a, "admins": sorted(ADMINS)}
 
 @app.get("/")
 def index(): return FileResponse("static/index.html")
+import os
+os.makedirs("static", exist_ok=True)
 app.mount("/static", StaticFiles(directory="static"), name="static")
